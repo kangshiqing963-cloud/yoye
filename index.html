@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="野 Yoye 的成长小记。AI 探索者｜工具测评｜独立创造。保持好奇，野蛮生长。">
+<title>野 Yoye · 成长小记</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090a0e'/%3E%3Cpath d='M4 8h6v3h5v6h-5v-3H4zm12 4h4V7h8v7h-5v4h-5v9h-4V17h2z' fill='%23b1ff57'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--paper:#0b0c11;--panel:#13151d;--ink:#f3f5f9;--dim:#acb0be;--soft:#9497a7;--line:#272a34;--tone:#b4fc62;--pale:#1c2521;--purple:#b494ff;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+:root[data-light]{color-scheme:light;--paper:#f6f7f5;--panel:#ffffff;--ink:#151622;--dim:#525764;--soft:#626674;--line:#dcdfe4;--tone:#32650a;--pale:#e2edd7;--purple:#7042cb}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--paper);font:16px/1.7 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea{color:inherit;font:inherit}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;background:none;padding:0}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
+svg{display:block;pointer-events:none}svg.icon{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}.wrap{width:min(85%,1120px);margin-inline:auto}
+.flex,.nav,.brand,.utils,.search,.switch,.tools,.rowhead,.meta,.foot,.eyebrow,.back,.pager{display:flex;align-items:center}
+header{position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--line)}
+.nav,.rowhead,.foot,.toolbar{justify-content:space-between}.nav{height:74px}
+.brand{font-weight:900;font-size:28px;line-height:1;letter-spacing:-.05em;gap:7px}
+.brand span{font-size:26px;font-style:italic;font-weight:750}.mark{width:35px;color:var(--tone);margin-right:3px}
+.utils{gap:18px}.search{gap:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--dim);padding:7px 10px 7px 13px;width:179px;background:var(--panel)}
+.search kbd{margin-left:auto;font:12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:3px 5px}.theme{padding:6px}
+.theme:hover,.back:hover,.iconbtn:hover,.toc a:hover{color:var(--tone)}.search:hover,.tools button:hover{border-color:var(--dim)}
+.hero{isolation:isolate;position:relative;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse 56% 130% at 76% 60%,#7a51ff10,transparent 86%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,#9785d915 1px,transparent 1px),linear-gradient(#9785d915 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(90deg,transparent 3%,#000 63%,transparent 115%)}
+.hero .wrap{position:relative;min-height:clamp(398px,32.5vw,496px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding:52px 0}
+.eyebrow{font-size:15px;letter-spacing:.055em;gap:14px;color:var(--dim);font-weight:500}
+.signal{height:14px;width:20px;background:repeating-linear-gradient(90deg,var(--purple) 0 3px,transparent 3px 7px);transform:skew(-20deg)}
+.hero h1{font:900 clamp(64px,5.75vw,88px)/1.14 var(--sans);letter-spacing:-.04em;margin:22px 0 24px;transform:skewX(-5deg);-webkit-text-stroke:.016em}
+.hero h1 span{color:var(--tone);text-shadow:0 0 36px #a0fe4b13}
+.hero p{font:italic 19px/1.5 var(--mono);color:var(--dim);letter-spacing:-.04em}
+.art{position:absolute;right:-4%;width:59%;height:100%;top:0;z-index:-1;display:flex;align-items:center;justify-content:center}
+#growth{width:100%;max-height:100%;object-fit:contain;aspect-ratio:640/440}
+[data-light] #growth{filter:saturate(1.5) brightness(.76)}
+.rowhead{padding:31px 0 20px;border-bottom:1px solid var(--line)}
+.rowhead h2{font-size:24px;line-height:1.3;display:flex;align-items:center;gap:12px;letter-spacing:.01em}
+.rowhead h2:before{content:"//";font:italic bold 24px var(--mono);letter-spacing:-.17em;color:var(--tone);padding-right:4px}
+.count{font:14px var(--mono);color:var(--soft)}
+.switch{gap:4px}.switch button{border-radius:6px;padding:7px;color:var(--soft)}
+.switch button:hover{color:var(--tone)}.switch button[aria-pressed=true]{background:var(--pale);color:var(--tone)}
+.item{display:grid;grid-template-columns:187px 1fr 34px;align-items:center;gap:32px;padding:25px 0;border-bottom:1px solid var(--line)}
+.cover{aspect-ratio:1.8;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#12131e}
+.cover svg{height:100%;width:100%;transition:transform .3s}.item:hover .cover svg{transform:scale(1.055)}
+.info{min-width:0}.meta{font:13px/1.5 var(--mono);color:var(--soft);gap:11px;flex-wrap:wrap;letter-spacing:.01em}
+.meta b{background:var(--purple);width:4px;height:4px}.duration{font:13px var(--sans)}
+h1,h2,h3{line-height:1.35;text-wrap:balance;overflow-wrap:anywhere}
+.item h3{font-size:23px;margin:9px 0 7px;letter-spacing:-.016em}
+.item p{font-size:15px;color:var(--dim);line-height:1.7;overflow-wrap:anywhere}
+.item .arrow{justify-self:end;font-size:21px;color:var(--soft);transition:transform .18s}
+.item:hover h3,.pager a:hover,.result:hover strong{color:var(--tone)}.item:hover .arrow{transform:translate(2px,-2px);color:var(--tone)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding-top:26px}
+.grid .item{display:block;padding:0 0 26px}.grid .cover{margin-bottom:18px;aspect-ratio:2.4}.grid .arrow{display:none}.grid h3{font-size:21px}
+.foot{padding:32px 0 35px;color:var(--soft);font-size:13px;gap:16px;flex-wrap:wrap}.foot button{display:flex;gap:8px;align-items:center}
+.foot button:hover{color:var(--ink)}
+::selection{background:#8c63de;color:white}
+dialog{width:min(600px,92vw);border:1px solid var(--line);padding:0;border-radius:16px;color:var(--ink);background:var(--panel);margin:14vh auto auto;max-height:76dvh;box-shadow:0 20px 80px #0c271923}
+dialog::backdrop{background:#10211966;backdrop-filter:blur(3px)}
+.searchline{position:sticky;top:0;gap:14px;background:var(--panel);padding:19px 24px;border-bottom:1px solid var(--line)}
+#query{width:100%;min-width:0;border:0;background:transparent;font-size:17px;outline:0}
+.result{display:block;padding:15px 24px;border-top:1px solid var(--line)}.result:hover{background:var(--paper)}.result span{display:block;font-size:13px;color:var(--dim);margin-top:5px}
+#matches{padding:13px 24px;font-size:14px;color:var(--dim)}.empty{color:var(--dim);padding:40px 0}
+.reader{max-width:1060px;margin:auto}.toolbar{padding:26px 0 28px;gap:12px}
+.tools,.back{gap:7px;font-size:14px}.back{color:var(--dim)}
+.tools button,.copy{padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:inline-flex;align-items:center;gap:7px}
+.layout{display:grid;grid-template-columns:minmax(0,730px) minmax(174px,1fr);gap:70px}
+.title{font:900 clamp(32px,3.3vw,48px)/1.38 var(--sans);margin:15px 0 18px;letter-spacing:-.03em}
+.summary{color:var(--dim);font-size:18px;padding:0 0 26px;border-bottom:1px solid var(--line)}
+.article{font-size:18px;line-height:1.95;overflow-wrap:anywhere}
+.article p,.article ul,.article ol,.article blockquote,.article .table-wrap,.codebox{margin:1.15em 0}
+.article :is(h2,h3,h4){margin:1.6em 0 .6em;scroll-margin-top:115px}
+.article h2{font-size:1.42em}.article h3{font-size:1.22em}.article h4{font-size:1.07em}
+.article img{max-width:100%;display:block}.article li{margin:.3em 0}.article li::marker{color:var(--tone)}.article ol,.article ul{padding-left:1.6em}
+.article blockquote{padding:.8em 1.2em;border-left:3px solid var(--tone);background:var(--pale)}
+.article code{font:.87em/1.7 ui-monospace,monospace;background:var(--pale);padding:3px 6px;border-radius:5px}
+.article pre{background:#141622;color:#f9f7f1;overflow:auto;padding:48px 20px 22px;border-radius:9px}
+.article pre code{background:none;padding:0}.codebox{position:relative}.copy{position:absolute;right:10px;top:10px;font-size:13px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92em}td,th{border:1px solid var(--line);padding:10px 15px;text-align:left;min-width:7em}th{background:var(--pale)}
+.toc{position:sticky;top:114px;align-self:start;max-height:calc(100dvh - 140px);overflow:auto}
+.toc summary{font-size:15px;font-weight:bold;cursor:pointer;margin-bottom:14px}
+.toc a{display:block;border-left:2px solid var(--line);padding:7px 0 7px 14px;color:var(--dim);font-size:14px}
+.toc a[aria-current]{color:var(--tone);border-color:var(--tone);font-weight:600}
+.pager{border-top:1px solid var(--line);margin-top:42px;gap:28px;padding:25px 0;justify-content:space-between}
+.pager small{display:block;color:var(--soft)}.next{text-align:right;margin-left:auto}
+#meter{position:fixed;top:0;left:0;height:3px;background:var(--tone);z-index:8}
+.present :is(header,.toc,.back,.foot,.pager){display:none}.present .layout{display:block}.present .reader{max-width:920px}
+.present .toolbar{position:sticky;top:0;padding:12px 0;justify-content:flex-end;background:var(--paper);z-index:2}
+.present .title{font-size:clamp(36px,5vw,55px)}.present .summary{font-size:1.3em}
+
+.title{letter-spacing:-.03em}.copy{color:#dcdfef;background:#292b3a;border:1px solid #434655}
+.tools{flex-wrap:wrap}.tools #copyMd{background:var(--tone);border-color:var(--tone);color:var(--paper);font-weight:600}
+.tools #source[aria-pressed=true]{border-color:var(--purple);color:var(--purple)}
+.layout>section{min-width:0}.source .toc{display:none}.source .layout{display:block}
+#raw{font:15px/1.95 var(--mono);background:var(--panel);padding:22px;white-space:pre-wrap;word-break:break-word;border:1px solid var(--line);border-radius:8px}
+.source .title,.source .summary,.source .layout .meta,.source #present,.source #minus,.source #plus,.present #source{display:none}
+.present .tools #copyMd{display:none}
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:15;background:var(--tone);color:var(--paper);font-weight:600;padding:10px 20px;border-radius:7px;font-size:14px;width:max-content;max-width:90vw}
+.reader .toolbar{position:sticky;top:74px;z-index:3;background:var(--paper);padding:18px 0;margin-bottom:19px;border-bottom:1px solid var(--line)}
+.present .reader .toolbar{top:0;margin-bottom:8px;padding:10px 0}
+.article :is(h2,h3,h4){scroll-margin-top:174px}.toc{top:177px;max-height:calc(100dvh - 200px)}
+.present .article :is(h2,h3,h4){scroll-margin-top:85px}
+@media(max-width:1020px){
+.wrap{width:89%}.art{width:61%;right:-5%}.hero .wrap{min-height:345px;padding:40px 0}.hero h1{font-size:6.45vw}.hero p{font-size:16px}.eyebrow{font-size:14px;letter-spacing:0;gap:8px}.layout{gap:36px}
+.item{grid-template-columns:158px 1fr 24px;gap:22px}.item h3{font-size:21px}
+}
+@media(max-width:780px){
+.wrap{width:calc(100% - 40px)}.nav{height:63px}.utils{gap:10px}.search{width:auto;padding:7px;background:none;border:0;font-size:17px}.search span,.search kbd{display:none}.brand{font-size:24px}.brand span{font-size:23px}.mark{width:30px}
+.hero .wrap{min-height:305px;padding:36px 0}.hero h1{font-size:7vw;margin:15px 0}.hero p{font-size:14px}.hero .eyebrow{font-size:12px}.art{right:-6%;width:59%}
+.item{grid-template-columns:136px 1fr;gap:18px}.item .arrow{display:none}.item h3{font-size:19px}.item p{font-size:14px}.layout{display:flex;flex-direction:column;gap:0}.toc{position:static;order:-1;margin-bottom:22px;max-height:none}.toc summary{margin:0 0 6px}.grid h3{font-size:19px}
+.reader .toolbar{top:63px}.tools button{font-size:13px;padding:6px 8px}
+}
+@media(max-width:640px){
+.hero .wrap{padding:32px 0 0;min-height:0;display:block}.hero h1{font-size:clamp(42px,12vw,64px);margin:14px 0 12px;line-height:1.12}
+.hero p{font-size:15px}.hero .eyebrow{font-size:13px}
+.art{position:relative;right:auto;margin:-10px auto -4px;width:100%;height:auto;max-width:410px}
+.rowhead{padding:21px 0 14px}.rowhead h2{font-size:21px;gap:9px}.item{grid-template-columns:minmax(0,1fr) 27%;gap:13px;padding:20px 0}.cover{order:2;aspect-ratio:1.1}.item h3{font-size:18px;line-height:1.45;margin:8px 0 5px}.item p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}.meta,.duration{gap:8px;font-size:12px}.grid{grid-template-columns:1fr;gap:23px}.grid .cover{aspect-ratio:2}.grid .item p{display:block}.foot{font-size:12px;gap:8px}
+.reader .toolbar{padding:11px 0;gap:7px;flex-wrap:wrap}.tools{gap:5px}.tools button{padding:7px;font-size:12px}.back{font-size:13px}.summary{font-size:16px}.pager{font-size:14px;align-items:start}
+.tools #present svg,.tools #copyMd svg{display:none}.article :is(h2,h3,h4){scroll-margin-top:185px}.article{font-size:17px}.source .tools{width:auto}#raw{padding:12px;font-size:14px}
+}
+@media(max-width:405px){.tools{width:100%}.tools button{flex:auto;justify-content:center}.tools #copyMd{flex:1}.reader .toolbar{gap:9px}}
+@media(max-width:370px){.wrap{width:calc(100% - 28px)}.tools button{font-size:11px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.toolbar,.foot,.toc,.copy,.pager,#meter{display:none}body{--paper:white;--ink:black;--dim:#333}.layout{display:block}.article pre{white-space:pre-wrap}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3 9.3 9.3 0 1 0 21 14Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="rows" viewBox="0 0 24 24"><path d="M4 5h1M4 12h1M4 19h1M9 5h12M9 12h12M9 19h12"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4V3H3v13h1"/></symbol>
+<pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-20)"><path d="M0 18V0H18" stroke="#c2b5ff" stroke-opacity=".18" fill="none"/></pattern>
+<linearGradient id="prism" x2="1" y2="1"><stop stop-color="#eee7ff"/><stop offset=".45" stop-color="#a183ff"/><stop offset="1" stop-color="#7344ea"/></linearGradient>
+<linearGradient id="acid" x2="1" y2="1"><stop stop-color="#ddffba"/><stop offset=".55" stop-color="#acff5c"/><stop offset="1" stop-color="#4da446"/></linearGradient>
+<radialGradient id="vio"><stop stop-color="#543499"/><stop offset="1" stop-color="#151329"/></radialGradient>
+<radialGradient id="moss"><stop stop-color="#305844"/><stop offset="1" stop-color="#101b1c"/></radialGradient>
+<symbol id="branches" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice">
+<rect width="340" height="200" fill="url(#vio)"/><rect width="340" height="200" fill="url(#mesh)"/>
+<g fill="none" stroke="#9e85fa" stroke-width="1.8"><path d="M0 47h65l44 44h149l36-36h46M0 156h64l58-58h169l60 52M0 134h34l40-40h171l43 43h57"/><ellipse cx="170" cy="102" rx="132" ry="55" transform="rotate(-16 170 102)" stroke-dasharray="5 6"/></g>
+<path d="M93 109v14l77 62 77-62v-14" stroke="#b599ff" stroke-width="2" fill="#432377"/>
+<path d="m93 109 77-64 77 64-77 63Z" fill="#7750d1" stroke="#d8baff" stroke-width="2"/>
+<path d="m93 89 77-64 77 64-77 63Z" fill="url(#prism)" stroke="#eadcff" stroke-width="2"/>
+<path d="m145 67 49 43m-23-21 27-17" stroke="#211637" stroke-width="8" fill="none"/>
+<g fill="#1f1435"><circle cx="145" cy="67" r="10"/><circle cx="171" cy="89" r="9"/><circle cx="195" cy="110" r="10"/><circle cx="198" cy="72" r="9"/></g>
+<path stroke="#fff" stroke-width="2" d="M58 71h16m-8-8v16m193 61h12m-6-6v12"/><path fill="#b397ff" d="M83 139h8v8h-8zm177-92h8v8h-8z"/>
+</symbol>
+<symbol id="journal" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice">
+<rect width="340" height="200" fill="url(#moss)"/><rect width="340" height="200" fill="url(#mesh)"/>
+<g stroke="#87ca59" fill="none" opacity=".8"><path d="M10 141h43l54-54h116l37 37h80M0 65h57l63 63h116l46-46h58M0 163h57l63-63h116l46-46h58"/><ellipse cx="167" cy="108" rx="138" ry="55" transform="rotate(13 167 108)" stroke-dasharray="3 5"/></g>
+<g transform="translate(97 43) skewY(-8)" stroke-linejoin="round">
+<rect x="10" y="25" width="146" height="113" rx="8" fill="#335a3c" stroke="#74c74a" stroke-width="2"/>
+<rect x="5" y="17" width="146" height="113" rx="8" fill="#163326" stroke="#78d161" stroke-width="2"/>
+<rect y="9" width="146" height="113" rx="8" fill="#182d23" stroke="#bdff80" stroke-width="3"/>
+<path d="M6 9h134q6 0 6 6v15H0V15q0-6 6-6" fill="url(#acid)"/>
+<path d="M10 20h6m5 0h6m5 0h6" stroke="#213620" stroke-width="5"/>
+<path d="M24 98V54l24 26 23-26v44m34-49v43m-17-14 17 17 17-17" stroke="url(#acid)" stroke-width="10" fill="none"/>
+</g><path stroke="#dfffcb" stroke-width="3" d="M265 55h18m-9-9v18M49 126h12m-6-6v12"/>
+</symbol>
+</defs></svg>
+<header><nav class="nav wrap" aria-label="主导航">
+<a class="brand" href="#home" aria-label="野 Yoye 首页">
+<svg aria-hidden="true" class="mark" viewBox="0 0 32 32" fill="currentColor"><path d="M1 6h8v3h4v4h3v5h-6v-3H5v-4H1zm15 7h3V8h4V5h8v7h-4v4h-5v3h-4v9h-5v-9h3z"/><path fill="var(--purple)" d="M12 2h4v4h-4zM3 21h5v5H3z"/></svg>野 <span>Yoye</span></a>
+<div class="utils"><button class="search" aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon"><use href="#magnify"/></svg><span>搜索小记</span><kbd>⌘ K</kbd></button>
+<button class="theme" aria-label="切换浅色模式"><svg class="icon"><use href="#sun"/></svg></button></div></nav></header>
+<div id="meter"></div>
+<main>
+<section class="hero">
+<div class="wrap"><div class="eyebrow"><i class="signal" aria-hidden="true"></i>AI 探索者｜工具测评｜独立创造</div>
+<h1>保持好奇，<br><span>野蛮生长。</span></h1>
+<p lang="en">Stay curious. Build things.</p>
+<div class="art" aria-hidden="true"><canvas id="growth" width="640" height="440"></canvas></div>
+</div></section>
+<div id="app" class="wrap"></div>
+</main>
+<footer class="wrap foot"><span>© 2026 野 Yoye</span><button id="top">回到顶部 ↑</button></footer>
+<div id="toast" role="status" hidden></div>
+<dialog aria-label="站内搜索"><div class="searchline flex"><svg class="icon"><use href="#magnify"/></svg><input id="query" type="search" aria-label="搜索标题和正文" placeholder="搜索标题、摘要或正文…" autocomplete="off"><button aria-label="关闭搜索" id="dismiss"><svg class="icon"><use href="#close"/></svg></button></div><div id="matches" aria-live="polite"></div><div id="results"></div></dialog>
+<script type="application/json" id="data">[{"title": "Git 和 GitHub，到底有什么区别？", "date": "2026-12-20", "description": "用一份改了三次的笔记，弄懂本地版本、远程仓库和提交记录。", "id": "git-and-github", "markdown": "# Git 和 GitHub，到底有什么区别？\n\n假设我有一份工具测评，改了三次。第一版写了测试步骤，第二版补了截图，第三版删掉一段结论。过了一周，我想看看当初为什么删掉那一段。\n\n如果我每次都直接点保存，现在就只剩下第三版。这个时候，Git 能帮上忙。\n\n## 把版本留在自己手上\n\nGit 是版本管理工具。每写完一个值得保留的阶段，就可以做一次提交，也就是 `commit`。提交时写一句话，给未来的自己留个线索。\n\n| 提交记录 | 以后能找回什么 |\n| --- | --- |\n| 记下测试步骤 | 当时用了什么输入 |\n| 补上结果截图 | 当时看到了什么 |\n| 删掉没能复现的结论 | 哪句话被删了，为什么 |\n\n这些提交保存在本地仓库里。即使电脑没有联网，也能继续写、提交和比较版本。\n\n## GitHub 在哪一步出现？\n\n想在另一台电脑上继续写，或者请朋友帮忙改一段文字，可以把本地仓库关联到 GitHub 上的远程仓库，再用 `push` 送出提交。朋友可以查看改动，也可以提出修改建议。\n\n容易漏掉的一步是，**点保存、做提交和推送到远端是三个动作**。文件保存后，Git 不会自动替你记录一个版本。提交完成后，远程仓库也未必有这次更新。\n\n## 试着读一次提交历史\n\n在已经装好 Git 的电脑上，找一个没有同名目录的位置，克隆 [GitHub 的 Hello-World 示例](https://github.com/octocat/Hello-World)。\n\n```bash\ngit clone https://github.com/octocat/Hello-World.git\ncd Hello-World\ngit log -5 --oneline\n```\n\n第一行把仓库复制到本地。最后一行让 Git 列出最近的五条提交，每条压缩成一行。此时断开网络，再执行一次最后的命令，历史记录依然能读到。\n\n> Git 让一份笔记拥有历史。GitHub 让这段历史可以在不同的人和设备之间流动。\n", "html": "\u003cp>假设我有一份工具测评，改了三次。第一版写了测试步骤，第二版补了截图，第三版删掉一段结论。过了一周，我想看看当初为什么删掉那一段。\u003c/p>\u003cp>如果我每次都直接点保存，现在就只剩下第三版。这个时候，Git 能帮上忙。\u003c/p>\u003ch2 id=\"section-1\">把版本留在自己手上\u003c/h2>\u003cp>Git 是版本管理工具。每写完一个值得保留的阶段，就可以做一次提交，也就是 \u003ccode>commit\u003c/code>。提交时写一句话，给未来的自己留个线索。\u003c/p>\u003cdiv class=\"table-wrap\">\u003ctable>\u003cthead>\u003ctr>\u003cth>提交记录\u003c/th>\u003cth>以后能找回什么\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>记下测试步骤\u003c/td>\u003ctd>当时用了什么输入\u003c/td>\u003c/tr>\u003ctr>\u003ctd>补上结果截图\u003c/td>\u003ctd>当时看到了什么\u003c/td>\u003c/tr>\u003ctr>\u003ctd>删掉没能复现的结论\u003c/td>\u003ctd>哪句话被删了，为什么\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp>这些提交保存在本地仓库里。即使电脑没有联网，也能继续写、提交和比较版本。\u003c/p>\u003ch2 id=\"section-2\">GitHub 在哪一步出现？\u003c/h2>\u003cp>想在另一台电脑上继续写，或者请朋友帮忙改一段文字，可以把本地仓库关联到 GitHub 上的远程仓库，再用 \u003ccode>push\u003c/code> 送出提交。朋友可以查看改动，也可以提出修改建议。\u003c/p>\u003cp>容易漏掉的一步是，\u003cstrong>点保存、做提交和推送到远端是三个动作\u003c/strong>。文件保存后，Git 不会自动替你记录一个版本。提交完成后，远程仓库也未必有这次更新。\u003c/p>\u003ch2 id=\"section-3\">试着读一次提交历史\u003c/h2>\u003cp>在已经装好 Git 的电脑上，找一个没有同名目录的位置，克隆 \u003ca href=\"https://github.com/octocat/Hello-World\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub 的 Hello-World 示例\u003c/a>。\u003c/p>\u003cdiv class=\"codebox\">\u003cbutton class=\"copy\">复制\u003c/button>\u003cpre>\u003ccode>git clone https://github.com/octocat/Hello-World.git\ncd Hello-World\ngit log -5 --oneline\u003c/code>\u003c/pre>\u003c/div>\u003cp>第一行把仓库复制到本地。最后一行让 Git 列出最近的五条提交，每条压缩成一行。此时断开网络，再执行一次最后的命令，历史记录依然能读到。\u003c/p>\u003cblockquote>Git 让一份笔记拥有历史。GitHub 让这段历史可以在不同的人和设备之间流动。\u003c/blockquote>", "toc": [{"id": "section-1", "title": "把版本留在自己手上", "level": 2}, {"id": "section-2", "title": "GitHub 在哪一步出现？", "level": 2}, {"id": "section-3", "title": "试着读一次提交历史", "level": 2}], "text": " 假设我有一份工具测评，改了三次。第一版写了测试步骤，第二版补了截图，第三版删掉一段结论。过了一周，我想看看当初为什么删掉那一段。  如果我每次都直接点保存，现在就只剩下第三版。这个时候，Git 能帮上忙。  把版本留在自己手上  Git 是版本管理工具。每写完一个值得保留的阶段，就可以做一次提交，也就是  commit 。提交时写一句话，给未来的自己留个线索。      提交记录  以后能找回什么      记下测试步骤  当时用了什么输入    补上结果截图  当时看到了什么    删掉没能复现的结论  哪句话被删了，为什么      这些提交保存在本地仓库里。即使电脑没有联网，也能继续写、提交和比较版本。  GitHub 在哪一步出现？  想在另一台电脑上继续写，或者请朋友帮忙改一段文字，可以把本地仓库关联到 GitHub 上的远程仓库，再用  push  送出提交。朋友可以查看改动，也可以提出修改建议。  容易漏掉的一步是， 点保存、做提交和推送到远端是三个动作 。文件保存后，Git 不会自动替你记录一个版本。提交完成后，远程仓库也未必有这次更新。  试着读一次提交历史  在已经装好 Git 的电脑上，找一个没有同名目录的位置，克隆  GitHub 的 Hello-World 示例 。   复制   git clone https://github.com/octocat/Hello-World.git\ncd Hello-World\ngit log -5 --oneline    第一行把仓库复制到本地。最后一行让 Git 列出最近的五条提交，每条压缩成一行。此时断开网络，再执行一次最后的命令，历史记录依然能读到。  Git 让一份笔记拥有历史。GitHub 让这段历史可以在不同的人和设备之间流动。 ", "minutes": 2}, {"title": "搭个人网站，我先给文章留了个出口", "date": "2026-12-20", "description": "一篇小记从编辑器走到网页，再原样复制回来，中间需要保留什么？", "id": "markdown-first", "markdown": "# 搭个人网站，我先给文章留了个出口\n\n做这个网站时，我最在意的一个小功能，是文章旁边的「复制 Markdown」。\n\n想象一下，读到一篇有用的教程，打算把它改成自己的操作清单。抓住鼠标从头拖到尾，经常会把导航、按钮和页脚一起带走。粘贴进编辑器，代码块又散成了好几段。\n\n我想让这个动作简单一点。\n\n## 一份文字，两种读法\n\n平时读文章，我希望字号舒服，长段落有呼吸，代码和正文一眼能分开。动手改写的时候，我更想拿到原始文字。\n\n这两种需求可以共用一份 Markdown。比如一次工具测评，我会从这三个问题开始写。\n\n```markdown\n## 我想解决什么问题？\n\n## 用同一份材料，分别得到了什么结果？\n\n## 下一次，我还会在哪个场景里用它？\n```\n\n放到网页里，这三行会变成小标题。切回源码，井号、空行和顺序都还在，随时可以换个编辑器继续写。\n\n## 用一次来回检查结果\n\n1. 在这篇文章顶部切到 Markdown 视图。\n2. 点「复制 Markdown」，粘贴到一个空白文档里。\n3. 检查标题、编号和上面那段模板，看看还需不需要手动整理。\n\n能轻松把文字拿走，我就更愿意把它写下来。网站可以改版，今天记下的东西，明天还可以接着用。\n", "html": "\u003cp>做这个网站时，我最在意的一个小功能，是文章旁边的「复制 Markdown」。\u003c/p>\u003cp>想象一下，读到一篇有用的教程，打算把它改成自己的操作清单。抓住鼠标从头拖到尾，经常会把导航、按钮和页脚一起带走。粘贴进编辑器，代码块又散成了好几段。\u003c/p>\u003cp>我想让这个动作简单一点。\u003c/p>\u003ch2 id=\"section-1\">一份文字，两种读法\u003c/h2>\u003cp>平时读文章，我希望字号舒服，长段落有呼吸，代码和正文一眼能分开。动手改写的时候，我更想拿到原始文字。\u003c/p>\u003cp>这两种需求可以共用一份 Markdown。比如一次工具测评，我会从这三个问题开始写。\u003c/p>\u003cdiv class=\"codebox\">\u003cbutton class=\"copy\">复制\u003c/button>\u003cpre>\u003ccode>## 我想解决什么问题？\n\n## 用同一份材料，分别得到了什么结果？\n\n## 下一次，我还会在哪个场景里用它？\u003c/code>\u003c/pre>\u003c/div>\u003cp>放到网页里，这三行会变成小标题。切回源码，井号、空行和顺序都还在，随时可以换个编辑器继续写。\u003c/p>\u003ch2 id=\"section-2\">用一次来回检查结果\u003c/h2>\u003col>\u003cli>在这篇文章顶部切到 Markdown 视图。\u003c/li>\u003cli>点「复制 Markdown」，粘贴到一个空白文档里。\u003c/li>\u003cli>检查标题、编号和上面那段模板，看看还需不需要手动整理。\u003c/li>\u003c/ol>\u003cp>能轻松把文字拿走，我就更愿意把它写下来。网站可以改版，今天记下的东西，明天还可以接着用。\u003c/p>", "toc": [{"id": "section-1", "title": "一份文字，两种读法", "level": 2}, {"id": "section-2", "title": "用一次来回检查结果", "level": 2}], "text": " 做这个网站时，我最在意的一个小功能，是文章旁边的「复制 Markdown」。  想象一下，读到一篇有用的教程，打算把它改成自己的操作清单。抓住鼠标从头拖到尾，经常会把导航、按钮和页脚一起带走。粘贴进编辑器，代码块又散成了好几段。  我想让这个动作简单一点。  一份文字，两种读法  平时读文章，我希望字号舒服，长段落有呼吸，代码和正文一眼能分开。动手改写的时候，我更想拿到原始文字。  这两种需求可以共用一份 Markdown。比如一次工具测评，我会从这三个问题开始写。   复制   ## 我想解决什么问题？\n\n## 用同一份材料，分别得到了什么结果？\n\n## 下一次，我还会在哪个场景里用它？    放到网页里，这三行会变成小标题。切回源码，井号、空行和顺序都还在，随时可以换个编辑器继续写。  用一次来回检查结果   在这篇文章顶部切到 Markdown 视图。  点「复制 Markdown」，粘贴到一个空白文档里。  检查标题、编号和上面那段模板，看看还需不需要手动整理。   能轻松把文字拿走，我就更愿意把它写下来。网站可以改版，今天记下的东西，明天还可以接着用。 ", "minutes": 1}]</script>
+<script>
+// Procedural botanical print. Draw once at the device resolution, no network or timers.
+function drawGrowth(){
+  const canvas=document.querySelector('#growth'), g=canvas.getContext('2d');
+  const scale=2.5;
+  canvas.width=640*scale;canvas.height=440*scale;
+  g.scale(scale,scale);
+  let seed=15368;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const PI=Math.PI, tau=PI*2, sin=Math.sin, cos=Math.cos;
+  function path(points,color,width=1){
+    g.beginPath(); for(const p of points)g.lineTo(...p);
+    g.strokeStyle=color;g.lineWidth=width;g.stroke();
+  }
+  function line(x,y,X,Y,c,w){path([[x,y],[X,Y]],c,w)}
+  function dot(x,y,r,c){g.fillStyle=c;g.fillRect(x-r/2,y-r/2,r,r)}
+  function glow(x,y,r,c){
+    const grd=g.createRadialGradient(x,y,0,x,y,r);
+    grd.addColorStop(0,c);grd.addColorStop(1,c.slice(0,7)+'00');
+    g.fillStyle=grd;g.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function oval(x,y,a,b,angle,c,w=1,start=0,end=tau){
+    g.beginPath();g.ellipse(x,y,a,b,angle,start,end);
+    g.strokeStyle=c;g.lineWidth=w;g.stroke()
+  }
+  const green='#b1ff57',violet='#aa86ff';
+  glow(352,230,220,'#7942ff38');glow(335,164,177,'#82fc5517');
+  g.save();
+  for(let i=0;i<20;i++){
+    const x=30+i*32;
+    for(let j=0;j<13;j++)dot(x,28+j*32,1.3,'#9985ef68')
+  }
+  for(let i=0;i<420;i++){
+    const a=tau*rand(),r=75+rand()*205;
+    const x=339+cos(a)*r,y=205+sin(a)*r*.71;
+    dot(x,y,rand()*1.85+.25,rand()>.56?'#b795ffb0':'#c6ff8173')
+  }
+  g.setLineDash([1,5]);oval(340,204,178,178,0,'#9483f29e',1.45);
+  g.setLineDash([]);oval(340,204,151,151,0,'#b1a0eb49',.7);
+  oval(340,204,177,177,0,'#ae94ff9c',.9,3.5,4.27);
+  oval(340,204,177,177,0,'#ae94ff87',.9,.26,1.22);
+  line(340,14,340,417,'#9791fd37',.7);line(89,204,589,204,'#9791fd38',.7);
+  for(let i=0;i<80;i++){
+    const t=i*tau/80,r=i%5?2:7;
+    line(340+cos(t)*181,204+sin(t)*181,340+cos(t)*(181+r),204+sin(t)*(181+r),'#9e92d98f',.8)
+  }
+  // Elliptical trajectory behind the stalk
+  oval(340,215,251,66,-.34,'#af88ffc4',1.1);
+  oval(340,215,266,71,-.34,'#a982ff63',.6);
+  for (const [x,y] of [[88,94],[551,301],[572,66],[126,340],[216,44],[584,226],[89,244],[485,369]]){
+    line(x-4,y,x+4,y,'#c9bcfc',1);line(x,y-4,x,y+4,'#c9bcfc',1)
+  }
+  function pixelCloud(x,y,c,r){
+    for(let i=0;i<42;i++){
+      const s=2+Math.round(rand()*3);
+      g.globalAlpha=.2+rand()*.8;
+      dot(x+Math.round((rand()-.5)*r/5)*5,y+Math.round((rand()-.5)*r/6)*5,s,c)
+    }g.globalAlpha=1
+  }
+  pixelCloud(525,113,violet,47);pixelCloud(139,176,green,33);
+  // Roots and luminous growth bed
+  glow(329,346,97,'#ad71ff44');
+  for(const [a,b] of [[131,25],[98,18],[68,13],[42,8]])oval(330,347,a,b,0,'#ad8aff88',.8)
+  for(let i=0;i<390;i++){
+    const t=rand()*tau, r=rand()*128;
+    dot(330+cos(t)*r,348+sin(t)*r*.2,rand()*2+.3,rand()>.25?'#ad8cffb0':'#beffa19e')
+  }
+  for(let i=0;i<31;i++){
+    const c=i%3?'#b190ff':'#a1ff6e', len=36+rand()*56, shift=(rand()-.5)*154;
+    let x=328+rand()*5,y=341;
+    for(let j=0;j<24;j++){
+      let u=j/24,X=330+shift*Math.pow(u,1.45)+sin(i+u*9)*5*u+(rand()-.5)*5,Y=343+u*len*(1-.006*Math.abs(shift));
+      g.globalAlpha=(1-u)*.78;
+      line(x,y,X,Y,c,1.4-u);if(rand()>.67)dot(X,Y,rand()*3,c);
+      x=X;y=Y;
+    }
+  }
+  g.globalAlpha=1;
+  // Each leaf is a warped surface with a central rib, lateral veins, a mesh and spores.
+  function leaf(curve,w,twist,hue=90){
+    function center(t){
+      const a=1-t;
+      return [0,1].map(k=>a*a*a*curve[k]+3*a*a*t*curve[k+2]+3*a*t*t*curve[k+4]+t*t*t*curve[k+6])
+    }
+    function at(t,v){
+      const [x,y]=center(t), [xx,yy]=center(t+.0001);
+      const dir=Math.atan2(yy-y,xx-x)+PI*.5;
+      const m=Math.pow(Math.max(0,sin(PI*t)),.83);
+      const radius=w*m*(.84+.16*sin(t*7+twist))*(1+.19*v*cos(t*4+twist));
+      const bend=dir+v*.3*sin(5*t+twist);
+      return [x+cos(bend)*radius*v, y+sin(bend)*radius*v+v*v*m*9*sin(t*5+twist)]
+    }
+    const points=[];
+    for(let j=0;j<=90;j++)points.push(at(j/90,-1));
+    for(let j=90;j>=0;j--)points.push(at(j/90,1));
+    g.beginPath();for(const p of points)g.lineTo(...p);g.closePath();
+    g.fillStyle=hue>150?'#171233':'#0b1a13';g.fill();
+    const color=(h,l,a)=>`hsla(${h},100%,${l}%,${a})`;
+    for(let j=0;j<120;j++){
+      const t=j/120;
+      for(const sign of [-1,1]){
+        const v=sign;
+        const bright=.5+.5*cos(t*5+twist+sign*1.38);
+        const a=at(t,0), b=at(t,sign);
+        const grad=g.createLinearGradient(...a,...b);
+        grad.addColorStop(0,color(hue,50,.25));grad.addColorStop(.55,color(hue+14,42,.045+bright*.35));
+        grad.addColorStop(1,color(hue,61,.3+bright*.38));
+        line(...a,...b,grad,2.4)
+      }
+    }
+    for(let j=-13;j<=13;j++){
+      const pts=[];for(let k=0;k<=75;k++)pts.push(at(k/75,j/13));
+      path(pts,color(hue,68,j===0?.98:Math.abs(j)===13?.92:.3),j===0?1.8:Math.abs(j)===13?1.15:.47)
+    }
+    for(let k=1;k<32;k++){
+      for(const s of [-1,1]){
+        const pts=[];for(let j=0;j<=12;j++){const v=j/12;pts.push(at(k/32+v*.18*(1-k/32),s*v))}
+        path(pts,color(hue+5,69,k%3?.4:.8),k%3?.45:.84)
+      }
+    }
+    for(let i=0;i<w*62;i++){
+      const t=rand(),v=rand()*2-1, p=at(t,v);
+      const sheen=.53+.47*cos(t*5+twist+v*1.5);
+      dot(...p,rand()*(sheen+.64)+.25,color(hue+rand()*25-12,50+rand()*38,rand()*.52+sheen*.4))
+    }
+    for(let i=0;i<110;i++){
+      const t=rand(),v=rand()>.5?1:-1;
+      const [x,y]=at(t,v*(1+rand()**3*.32));dot(x,y,rand()*1.8+.3,color(hue,80,.7))
+    }
+    const [x,y]=center(.74);glow(x,y,w*1.65,hue>150?'#9d77ff23':'#afff5627')
+  }
+  function stem(c,weight){
+    for(const [a,b,w] of [['#93fe4c',.10,weight*3],['#40651a',1,weight],['#bdff6e',1,weight*.45],['#f2ffb8',1,.85]]){
+      g.beginPath();g.moveTo(c[0],c[1]);g.bezierCurveTo(...c.slice(2));
+      g.globalAlpha=b;g.lineWidth=w;g.strokeStyle=a;g.stroke()
+    }g.globalAlpha=1
+  }
+  stem([330,347,332,280,294,223,350,148],7);
+  stem([322,258,283,192,257,193,238,181],3);
+  stem([324,287,350,247,380,240,422,246],3);
+  stem([321,232,340,202,371,192,405,192],2);
+  leaf([335,177,354,116,317,106,311,60],17,3.4,265);
+  leaf([356,203,394,176,446,201,505,159],18,4.5,265);
+  leaf([343,159,367,82,420,93,482,36],41,.45);
+  leaf([294,217,251,166,229,178,159,102],39,2.2);
+  leaf([353,257,407,204,452,263,513,215],32,.96);
+  leaf([327,311,304,252,242,297,209,236],23,4.35,99);
+  stem([330,347,331,327,328,306,315,293],3);
+  oval(340,215,251,66,-.34,'#b68aff',1.2,.22,2.96);
+  oval(340,215,266,71,-.34,'#ad85ffb0',.66,.55,2.8);
+  for(const [x,y,c] of [[105,300,violet],[568,108,violet],[328,346,green],[481,36,green],[161,104,green]]){
+    glow(x,y,20,c+'86');dot(x,y,5,c);dot(x,y,2,'#ffffff')
+  }
+  g.restore();
+}
+drawGrowth();
+
+
+const $ = selector=>document.querySelector(selector), all=selector=>[...document.querySelectorAll(selector)];
+const data=JSON.parse($('#data').textContent), app=$('#app'), dialog=$('dialog'), query=$('#query');
+
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(name,extra='')=>`<svg class="icon ${extra}" aria-hidden="true"><use href="#${name}"/></svg>`;
+const href=d=>'#read/'+encodeURIComponent(d.id);
+const meta=d=>`<div class="meta"><time>${e(d.date.replaceAll('-','.'))}</time><b></b><span class="duration">${d.minutes} 分钟阅读</span></div>`;
+let grid=false,present=false,size=18,largeSize=25,active=null;
+function indexPage(){
+  const articles=data;
+  const list=articles.map(d=>`<a class="item" href="${href(d)}">
+    <figure class="cover" aria-hidden="true"><svg><use href="#${d.id.startsWith('git')?'branches':'journal'}" width="100%" height="100%"/></svg></figure>
+    <div class="info">${meta(d)}<h3>${e(d.title)}</h3><p>${e(d.description)}</p></div>${icon('arrow','arrow')}</a>`).join('');
+  app.innerHTML=`<div class="rowhead"><h2>成长小记<span class="count">[ ${String(articles.length).padStart(2,'0')} ]</span></h2>
+    <div class="switch"><button aria-label="列表视图" title="列表视图">${icon('rows')}</button><button aria-label="网格视图" title="网格视图">${icon('tiles')}</button></div></div>
+    <div id="feed">${list||'<p class="empty">这个栏目还没有文章。</p>'}</div>`;
+  function setView(value){
+    grid=value;
+    $('#feed').classList.toggle('grid',grid);
+    all('.switch button').forEach((b,i)=>{b.setAttribute('aria-pressed',Boolean(i)===grid);b.onclick=()=>setView(Boolean(i))});
+  }
+  setView(grid);
+}
+let toastTimer;
+function notice(message){
+  clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;
+  toastTimer=setTimeout(()=>$('#toast').hidden=true,2000);
+}
+function showSource(on){
+  app.classList.toggle('source',on);
+  $('#raw').hidden=!on; $('.article').hidden=on;
+  $('#source').textContent=on?'阅读正文':'查看 Markdown';
+  $('#source').setAttribute('aria-pressed',on);
+  scrollTo(0,0);progress();
+}
+async function copyText(text,fallback,label){
+  try{await navigator.clipboard.writeText(text);notice('已复制'+label)}
+  catch{
+    if(fallback.id==='raw')showSource(true);
+    const range=document.createRange();range.selectNodeContents(fallback);
+    getSelection().removeAllRanges();getSelection().addRange(range);
+    notice('已选中，请手动复制');
+  }
+}
+function changeSize(n){
+  if(present)largeSize=Math.min(42,Math.max(18,largeSize+n));
+  else size=Math.min(32,Math.max(14,size+n));
+  const value=present?largeSize:size;
+  $('.article').style.fontSize=value+'px';
+  $('#minus').disabled=value===(present?18:14);
+  $('#plus').disabled=value===(present?42:32);
+  progress();
+}
+function togglePresent(){
+  const anchor=all('.article>*').find(el=>el.getBoundingClientRect().bottom>120);
+  const y=anchor?.getBoundingClientRect().top;
+  present=!present;
+  document.body.classList.toggle('present',present);
+  $('#present').innerHTML=icon('screen')+(present?'退出演示':'演示模式');
+  $('#present').setAttribute('aria-pressed',present);
+  changeSize(0);
+  if(anchor&&scrollY>110)scrollBy(0,anchor.getBoundingClientRect().top-y);
+}
+function reader(d){
+  const i=data.indexOf(d);
+  const adjacent=(n,label,cls)=>n?`<a href="${href(n)}" class="${cls}"><small>${label}</small>${e(n.title)}</a>`:'';
+  const toc=d.toc.map(t=>`<a href="${href(d)}/${t.id}" data-sec="${t.id}" style="padding-left:${14+(t.level-2)*12}px">${e(t.title)}</a>`).join('');
+  app.innerHTML=`<div class="reader"><div class="toolbar flex">
+  <a class="back" href="#home">← 成长小记</a>
+  <div class="tools"><button id="minus" aria-label="缩小字号">A−</button><button id="plus" aria-label="放大字号">A+</button>
+  <button id="present" title="按 Esc 退出演示">${icon('screen')}演示模式</button>
+  <button id="source" aria-pressed="false">查看 Markdown</button><button id="copyMd">${icon('duplicate')}复制 Markdown</button></div></div>
+  <div class="layout"><section>${meta(d)}<h1 class="title">${e(d.title)}</h1><p class="summary">${e(d.description)}</p>
+  <pre id="raw" hidden></pre><article class="article">${d.html}</article>
+  <nav class="pager" aria-label="相邻文章">${adjacent(data[i-1],'← 上一篇','prev')}${adjacent(data[i+1],'下一篇 →','next')}</nav></section>
+  ${toc?`<details class="toc" ${innerWidth>780?'open':''}><summary>本篇目录</summary>${toc}</details>`:''}</div></div>`;
+  $('#minus').onclick=()=>changeSize(-2);
+  $('#plus').onclick=()=>changeSize(2);
+  $('#present').onclick=togglePresent;
+  changeSize(0);
+  $('#raw').textContent=d.markdown;
+  $('#source').onclick=()=>showSource($('#raw').hidden);
+  $('#copyMd').onclick=()=>copyText(d.markdown,$('#raw'),'全文 Markdown');
+  all('.copy').forEach(b=>b.onclick=()=>{
+    const node=b.nextElementSibling.querySelector('code');
+    copyText(node.textContent,node,'代码');
+  });
+}
+function progress(){
+  if(!active)return;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $('#meter').style.width=(max>0?Math.min(100,100*scrollY/max):0)+'%';
+  let current='';
+  for(const a of all('[data-sec]')){
+    if(document.getElementById(a.dataset.sec).getBoundingClientRect().top<190)current=a.dataset.sec;
+  }
+  all('[data-sec]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===current));
+}
+function render(){
+  $('#toast').hidden=true;
+  if(dialog.open)dialog.close();
+  const [route,slug,section]=(location.hash.slice(1)||'home').split('/');
+  const d=route==='read'&&data.find(x=>encodeURIComponent(x.id)===slug);
+  if(!d&&route!=='home'){location.replace('#home');return}
+  const same=d&&active===d;
+  if(!same){
+    present=false;document.body.classList.remove('present');
+    active=d||null;
+    app.classList.remove('source');
+    $('.hero').hidden=route!=='home';
+    $('#meter').hidden=!d;
+    document.title=(d?d.title+' · 野 Yoye':'野 Yoye · 成长小记');
+    if(d)reader(d);else indexPage();
+  }
+  if(d&&section&&d.toc.some(t=>t.id===section)){showSource(false);document.getElementById(section).scrollIntoView()}
+  else scrollTo(0,0);
+  progress();
+}
+function find(){
+  const q=query.value.trim().toLowerCase(), hits=[];
+  for(const d of data){
+    const body=d.text.replace(/\s+/g,' ').trim(), i=body.toLowerCase().indexOf(q);
+    if(q&&i<0&&!(d.title+' '+d.description).toLowerCase().includes(q))continue;
+    const excerpt=q&&i>=0?(i>20?'…':'')+body.slice(Math.max(0,i-20),i+40)+(i+40<body.length?'…':''):d.description;
+    hits.push(`<a class="result" href="${href(d)}"><strong>${e(d.title)}</strong><span>${e(excerpt)}</span></a>`);
+  }
+  $('#matches').textContent=hits.length?(q?'找到 '+hits.length+' 篇文章':'全部文章'):'没有找到相关文章，换个关键词试试。';
+  $('#results').innerHTML=hits.join('');
+  all('.result').forEach(el=>el.onclick=()=>dialog.close());
+}
+function openSearch(){query.value='';find();dialog.showModal();query.focus()}
+$('.search').onclick=openSearch;
+$('#dismiss').onclick=()=>dialog.close();
+dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()};
+query.oninput=find;
+query.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();$('.result')?.click()}};
+if(!navigator.platform.includes('Mac'))$('kbd').textContent='Ctrl K';
+$('#top').onclick=()=>scrollTo(0,0);
+$('.theme').onclick=()=>{
+  const dark=!document.documentElement.toggleAttribute('data-light');
+  $('.theme use').setAttribute('href',dark?'#sun':'#moon');
+  $('.theme').setAttribute('aria-label',dark?'切换浅色模式':'切换深色模式');
+};
+document.addEventListener('keydown',ev=>{
+  if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();if(!dialog.open)openSearch()}
+  else if(ev.key==='Escape'&&present&&!dialog.open)togglePresent();
+});
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('a');
+  if(a&&a.getAttribute('href')===location.hash){ev.preventDefault();render()}
+});
+window.addEventListener('hashchange',render);
+window.addEventListener('scroll',progress,{passive:true});
+window.addEventListener('resize',progress);
+render();
+</script>
+</body></html>
